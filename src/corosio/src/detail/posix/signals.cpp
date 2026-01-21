@@ -11,7 +11,13 @@
 
 #if defined(BOOST_COROSIO_SIGNAL_POSIX)
 
+// Include the appropriate scheduler based on backend
+#if defined(BOOST_COROSIO_BACKEND_EPOLL)
 #include "src/detail/epoll/scheduler.hpp"
+#elif defined(BOOST_COROSIO_BACKEND_KQUEUE)
+#include "src/detail/kqueue/scheduler.hpp"
+#endif
+
 #include "src/detail/posix/signals.hpp"
 
 #include <boost/corosio/detail/except.hpp>
@@ -114,7 +120,7 @@ void
 posix_signal_impl::
 wait(
     std::coroutine_handle<> h,
-    capy::any_executor_ref d,
+    capy::executor_ref d,
     capy::stop_token token,
     system::error_code* ec,
     int* signal_out)
@@ -174,7 +180,7 @@ cancel()
 
 posix_signals::
 posix_signals(capy::execution_context& ctx)
-    : sched_(ctx.use_service<epoll_scheduler>())
+    : sched_(ctx.use_service<posix_scheduler>())
 {
     for (int i = 0; i < max_signal_number; ++i)
     {

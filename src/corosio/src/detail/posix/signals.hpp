@@ -16,8 +16,8 @@
 
 #include <boost/corosio/detail/config.hpp>
 #include <boost/corosio/signal_set.hpp>
-#include <boost/capy/ex/any_coro.hpp>
-#include <boost/capy/ex/any_executor_ref.hpp>
+#include <boost/capy/coro.hpp>
+#include <boost/capy/ex/executor_ref.hpp>
 #include <boost/capy/ex/execution_context.hpp>
 #include "src/detail/intrusive.hpp"
 #include <boost/system/error_code.hpp>
@@ -36,7 +36,15 @@ namespace boost {
 namespace corosio {
 namespace detail {
 
+// Forward declare the appropriate scheduler based on backend
+#if defined(BOOST_COROSIO_BACKEND_EPOLL)
 class epoll_scheduler;
+using posix_scheduler = epoll_scheduler;
+#elif defined(BOOST_COROSIO_BACKEND_KQUEUE)
+class kqueue_scheduler;
+using posix_scheduler = kqueue_scheduler;
+#endif
+
 class posix_signals;
 class posix_signal_impl;
 
@@ -48,8 +56,8 @@ enum { max_signal_number = 64 };
 /** Signal wait operation state. */
 struct signal_op : scheduler_op
 {
-    capy::any_coro h;
-    capy::any_executor_ref d;
+    capy::coro h;
+    capy::executor_ref d;
     system::error_code* ec_out = nullptr;
     int* signal_out = nullptr;
     int signal_number = 0;
@@ -99,7 +107,7 @@ public:
 
     void wait(
         std::coroutine_handle<>,
-        capy::any_executor_ref,
+        capy::executor_ref,
         capy::stop_token,
         system::error_code*,
         int*) override;
@@ -212,7 +220,7 @@ private:
     static void add_service(posix_signals* service);
     static void remove_service(posix_signals* service);
 
-    epoll_scheduler& sched_;
+    posix_scheduler& sched_;
     std::mutex mutex_;
     intrusive_list<posix_signal_impl> impl_list_;
 
