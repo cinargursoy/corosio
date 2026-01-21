@@ -118,14 +118,14 @@ public:
         std::coroutine_handle<>,
         capy::any_executor_ref,
         endpoint,
-        std::stop_token,
+        capy::stop_token,
         system::error_code*) override;
 
     void read_some(
         std::coroutine_handle<>,
         capy::any_executor_ref,
         io_buffer_param,
-        std::stop_token,
+        capy::stop_token,
         system::error_code*,
         std::size_t*) override;
 
@@ -133,7 +133,7 @@ public:
         std::coroutine_handle<>,
         capy::any_executor_ref,
         io_buffer_param,
-        std::stop_token,
+        capy::stop_token,
         system::error_code*,
         std::size_t*) override;
 
@@ -185,7 +185,7 @@ public:
     void accept(
         std::coroutine_handle<>,
         capy::any_executor_ref,
-        std::stop_token,
+        capy::stop_token,
         system::error_code*,
         io_object::io_object_impl**) override;
 
@@ -270,7 +270,7 @@ connect(
     std::coroutine_handle<> h,
     capy::any_executor_ref d,
     endpoint ep,
-    std::stop_token token,
+    capy::stop_token token,
     system::error_code* ec)
 {
     auto& op = conn_;
@@ -309,7 +309,7 @@ read_some(
     std::coroutine_handle<> h,
     capy::any_executor_ref d,
     io_buffer_param param,
-    std::stop_token token,
+    capy::stop_token token,
     system::error_code* ec,
     std::size_t* bytes_out)
 {
@@ -373,7 +373,7 @@ write_some(
     std::coroutine_handle<> h,
     capy::any_executor_ref d,
     io_buffer_param param,
-    std::stop_token token,
+    capy::stop_token token,
     system::error_code* ec,
     std::size_t* bytes_out)
 {
@@ -493,7 +493,7 @@ epoll_acceptor_impl::
 accept(
     std::coroutine_handle<> h,
     capy::any_executor_ref d,
-    std::stop_token token,
+    capy::stop_token token,
     system::error_code* ec,
     io_object::io_object_impl** impl_out)
 {

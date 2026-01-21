@@ -11,8 +11,8 @@
 
 #if defined(BOOST_COROSIO_SIGNAL_POSIX)
 
-#include "src/detail/posix/signals.hpp"
 #include "src/detail/epoll/scheduler.hpp"
+#include "src/detail/posix/signals.hpp"
 
 #include <boost/corosio/detail/except.hpp>
 #include <boost/capy/error.hpp>
@@ -115,7 +115,7 @@ posix_signal_impl::
 wait(
     std::coroutine_handle<> h,
     capy::any_executor_ref d,
-    std::stop_token token,
+    capy::stop_token token,
     system::error_code* ec,
     int* signal_out)
 {

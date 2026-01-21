@@ -28,7 +28,7 @@
 
 #include <coroutine>
 #include <cstddef>
-#include <stop_token>
+#include <boost/capy/ex/stop_token.hpp>
 
 #include <signal.h>
 
@@ -101,7 +101,7 @@ public:
     void wait(
         std::coroutine_handle<>,
         capy::any_executor_ref,
-        std::stop_token,
+        capy::stop_token,
         system::error_code*,
         int*) override;
 
